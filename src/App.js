@@ -2,7 +2,8 @@ import "bootstrap-icons/font/bootstrap-icons.css"; // Import Bootstrap Icons
 import React, { useState } from "react";
 import "./App.css";
 import DataToggle from "./components/DataToggle";
-import WorkflowManager from "./components/WorkflowManager";
+import './components/shared.css';
+import WorkflowManager from "./components/WorkflowManager/WorkflowManager";
 import { setUseDummyData } from "./services/aiService";
 
 function App() {

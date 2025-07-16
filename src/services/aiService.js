@@ -15,7 +15,7 @@ export const getUseDummyData = () => {
 export const getAIResponse = async (userInput, prompt) => {
     if (useDummyData) {
         // Simulate API delay for realistic experience
-        await new Promise(resolve => setTimeout(resolve, 1000));
+        await new Promise(resolve => setTimeout(resolve, 100));
         return getDummyResponse(prompt);
     } else {
         return getOpenAIResponse(userInput, prompt);

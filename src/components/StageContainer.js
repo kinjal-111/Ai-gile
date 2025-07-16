@@ -1,11 +1,11 @@
 import React from 'react';
-import DatabaseDesignStage from './stages/DatabaseDesignStage';
-import EpicsFeaturesStage from './stages/EpicsFeaturesStage';
-import FinalReportStage from './stages/FinalReportStage';
+import DatabaseDesignStage from './stages/DatabaseDesignStage/DatabaseDesignStage';
+import EpicsFeaturesStage from './stages/EpicsFeaturesStage/EpicsFeaturesStage';
+import FinalReportStage from './stages/FinalReportStage/FinalReportStage';
 import ProjectRequirementsStage from './stages/ProjectRequirementsStage';
-import ScreenMockupsStage from './stages/ScreenMockupsStage';
-import TechnicalDesignStage from './stages/TechnicalDesignStage';
-import UserStoriesStage from './stages/UserStoriesStage';
+import ScreenMockupsStage from './stages/ScreenMockupsStage/ScreenMockupsStage';
+import TechnicalDesignStage from './stages/TechnicalDesignStage/TechnicalDesignStage';
+import UserStoriesStage from './stages/UserStoriesStage/UserStoriesStage';
 
 const StageContainer = ({ page, workflowData, updateWorkflowData, setIsLoading }) => {
     const renderStage = () => {

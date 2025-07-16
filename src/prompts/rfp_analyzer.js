@@ -1,4 +1,4 @@
-const RFD_PROMPT = `You are an expert PRD analyzer. Your task is to create a structured JSON output by analyzing these key PRD sections:
+const RFD_PROMPT = `You are an expert RFP analyzer. Your task is to create a structured JSON output by analyzing these key RFP sections:
 
 1. Project Overview/Description - Extract high-level epics and business objectives[1]
 2. Requirements/Specifications - Identify detailed features and user stories[2]

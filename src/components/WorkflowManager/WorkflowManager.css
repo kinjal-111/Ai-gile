@@ -1,0 +1,15 @@
+.content {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    height: 100vh;
+    width: calc(100vw - 260px);
+    position: relative;
+    z-index: 1;
+}
