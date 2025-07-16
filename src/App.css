@@ -1,0 +1,803 @@
+/* Disable overall page scrolling */
+body {
+  overflow: hidden;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+}
+
+/* Screen Mockup Styles */
+.screen-description {
+  color: #6b7280;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  max-width: 600px;
+}
+
+.mockup-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  height: auto;
+  /* Removed max-height and overflow-y to prevent nested scrolls */
+  overflow-x: hidden;
+}
+
+.macbook-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px 0;
+  flex-shrink: 0;
+  border-radius: 24px 24px 16px 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  padding-bottom: 16px;
+  background: none;
+}
+
+.macbook-screen {
+  width: 100%;
+  max-width: 800px;
+  height: min(500px, 55vh);
+  background: #1a1a1a;
+  border-radius: 20px 20px 0 0;
+  position: relative;
+  padding: 20px;
+  box-shadow:
+    0 0 0 2px #2a2a2a,
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  margin-top: 18px;
+}
+
+.camera-notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 6px;
+  background: #222;
+  border-radius: 3px 3px 8px 8px;
+  z-index: 10;
+  opacity: 0.7;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  border: none;
+}
+
+.screen-content {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.macbook-base {
+  width: 100%;
+  max-width: 900px;
+  height: 20px;
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 50%, #2a2a2a 100%);
+  border-radius: 0 0 20px 20px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.macbook-hinge {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  background: linear-gradient(90deg, #3a3a3a 0%, #1a1a1a 50%, #3a3a3a 100%);
+  border-radius: 2px;
+}
+
+.macbook-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+  border-radius: 0 0 20px 20px;
+}
+
+.macbook-shadow {
+  width: 100%;
+  max-width: 1000px;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.2) 0%, transparent 70%);
+  margin-top: 20px;
+  border-radius: 50%;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 1200px) {
+  .macbook-screen {
+    width: min(600px, 80vw);
+    height: min(375px, 45vh);
+  }
+
+  .macbook-base {
+    width: min(700px, 90vw);
+  }
+
+  .macbook-shadow {
+    width: min(800px, 100vw);
+  }
+
+  .mockup-info {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .macbook-screen {
+    width: min(350px, 85vw);
+    height: min(220px, 35vh);
+  }
+
+  .macbook-base {
+    width: min(450px, 95vw);
+  }
+
+  .macbook-shadow {
+    width: min(550px, 110vw);
+  }
+
+  .mockup-container {
+    gap: 16px;
+  }
+
+  .mockup-info {
+    gap: 12px;
+  }
+}
+
+.mockup-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+  max-width: 800px;
+  margin-top: 16px;
+}
+
+.info-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.info-card h3 {
+  color: #1e293b;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+.info-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-card li {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 8px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.info-card li:before {
+  content: "•";
+  color: #3b82f6;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+.no-mockup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  width: 100%;
+}
+
+.no-mockup-content {
+  text-align: center;
+  color: #6b7280;
+}
+
+.no-mockup-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.no-mockup-content h3 {
+  color: #374151;
+  font-size: 20px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.no-mockup-content p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+html {
+  height: 100vh;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  padding: 30px;
+  background: #1f2937;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  color: #93c5fd;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.sidebar p {
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: 16px;
+  color: #d1d5db;
+}
+
+.sidebar p.active {
+  color: #93c5fd;
+  font-weight: bold;
+}
+
+.content {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  height: 100vh;
+  width: calc(100vw - 260px);
+  /* Full width minus sidebar */
+}
+
+.screen {
+  width: 100%;
+  max-width: 100%;
+  background: transparent;
+  border-radius: 0;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  overflow: visible;
+  position: relative;
+  backdrop-filter: none;
+  flex: 1;
+}
+
+.screen--wide-table {
+  max-width: none;
+  padding-left: 16px;
+  padding-right: 16px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+h2 {
+  color: #1f2937;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+button {
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button.btn-primary {
+  background-color: #3b82f6;
+  color: white;
+}
+
+button.btn-primary:hover {
+  background-color: #2563eb;
+}
+
+button.btn-secondary {
+  background-color: #64748b;
+  color: white;
+}
+
+button.btn-secondary:hover {
+  background-color: #475569;
+}
+
+button.btn-success {
+  background-color: #10b981;
+  color: white;
+}
+
+button.btn-success:hover {
+  background-color: #059669;
+}
+
+table.table-bordered {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+  margin-top: 0;
+}
+
+/* Table wrapper - make it seamless within the main container */
+.table-scroll-wrapper {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+
+table.table-bordered th,
+table.table-bordered td {
+  border: 1px solid #e5e7eb;
+  padding: 10px;
+  text-align: left;
+}
+
+table.table-bordered tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+textarea {
+  width: 100%;
+  height: 200px;
+  overflow-y: auto;
+  resize: none;
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.fixed-buttons {
+  position: fixed;
+  bottom: calc(2vh + 64px + 2vh);
+  /* Above the footer */
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 800px;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+button.fixed-upload,
+button.fixed-download {
+  font-size: 1rem;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+
+button.fixed-upload {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+}
+
+button.fixed-upload:hover {
+  background-color: #2563eb;
+}
+
+button.fixed-download {
+  background-color: #10b981;
+  color: white;
+  border: none;
+}
+
+button.fixed-download:hover {
+  background-color: #059669;
+}
+
+.progress-bar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background-color: #e5e7eb;
+  /* Light background for the bar track */
+  z-index: 1000;
+}
+
+/* Progress bar indicating progress */
+.progress-bar {
+  height: 100%;
+  background-color: #3b82f6;
+  /* Progress bar color */
+  transition: width 0.3s ease;
+}
+
+/* Arrow button styling using Bootstrap Icons */
+.arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2.5rem;
+  color: #3b82f6;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1000;
+  transition: color 0.3s ease;
+}
+
+.arrow:hover {
+  color: #2563eb;
+}
+
+/* Positioning arrows without overlap */
+.arrow-left {
+  left: 310px;
+  /* Positioned next to the sidebar */
+}
+
+.arrow-right {
+  right: 0px;
+}
+
+/* HTML content styling - remove borders and make it seamless */
+.html-content {
+  width: 100%;
+  max-height: calc(100vh - 2vh - 64px - 6vh - 120px);
+  /* Adjusted for Apple-style spacing */
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Remove the generic content border rule */
+.content>div {
+  /* Remove the generic border styling */
+}
+
+/* Apple-style typography */
+h2 {
+  color: #1d1d1f;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h3 {
+  color: #1d1d1f;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+/* Apple-style table design */
+table.table-bordered {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+  margin-top: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #1d1d1f;
+}
+
+table.table-bordered th,
+table.table-bordered td {
+  border: 0.5px solid rgba(0, 0, 0, 0.1);
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.table-bordered th {
+  background-color: #f5f5f7;
+  font-weight: 600;
+  font-size: 13px;
+  color: #1d1d1f;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+table.table-bordered tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+table.table-bordered tr:hover {
+  background-color: rgba(0, 122, 255, 0.02);
+}
+
+/* Apple-style text elements */
+p {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #1d1d1f;
+  margin: 0 0 16px 0;
+}
+
+span {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #1d1d1f;
+}
+
+label {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1d1d1f;
+}
+
+button {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Apple-style form elements */
+textarea {
+  width: 100%;
+  height: 200px;
+  overflow-y: auto;
+  resize: none;
+  padding: 12px 16px;
+  border: 0.5px solid rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #1d1d1f;
+  background-color: #ffffff;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #007AFF;
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+input {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #1d1d1f;
+}
+
+/* Apple-style small text */
+.small-text {
+  font-size: 13px;
+  color: #86868b;
+  font-weight: 400;
+}
+
+/* Apple-style caption text */
+.caption {
+  font-size: 12px;
+  color: #86868b;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* MacBook frame specific html-content styling */
+.screen-content .html-content {
+  width: 100%;
+  /* Removed height: 100% and overflow-y: auto to prevent nested scrolls */
+  overflow-x: hidden;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  max-height: none;
+  flex: 1;
+}
+
+/* Apple-style scrollbar - hidden by default, visible on hover */
+.screen::-webkit-scrollbar,
+.table-scroll-wrapper::-webkit-scrollbar,
+.html-content::-webkit-scrollbar,
+.screen-content .html-content::-webkit-scrollbar,
+textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.screen::-webkit-scrollbar-track,
+.table-scroll-wrapper::-webkit-scrollbar-track,
+.html-content::-webkit-scrollbar-track,
+.screen-content .html-content::-webkit-scrollbar-track,
+textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.screen::-webkit-scrollbar-thumb,
+.table-scroll-wrapper::-webkit-scrollbar-thumb,
+.html-content::-webkit-scrollbar-thumb,
+.screen-content .html-content::-webkit-scrollbar-thumb,
+textarea::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.screen:hover::-webkit-scrollbar-thumb,
+.table-scroll-wrapper:hover::-webkit-scrollbar-thumb,
+.html-content:hover::-webkit-scrollbar-thumb,
+.screen-content .html-content:hover::-webkit-scrollbar-thumb,
+textarea:hover::-webkit-scrollbar-thumb {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Firefox scrollbar styling */
+.screen,
+.table-scroll-wrapper,
+.html-content,
+.screen-content .html-content,
+textarea {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
+}
+
+.screen:hover,
+.table-scroll-wrapper:hover,
+.html-content:hover,
+textarea:hover {
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+/* Hide scrollbar for webkit browsers by default */
+.screen::-webkit-scrollbar,
+.table-scroll-wrapper::-webkit-scrollbar,
+.html-content::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+/* Show scrollbar on hover */
+.screen:hover::-webkit-scrollbar,
+.table-scroll-wrapper:hover::-webkit-scrollbar,
+.html-content:hover::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Keep textarea scrollbar always visible but subtle */
+textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+textarea::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+/* Mockup stage specific overrides */
+.mockup-stage-container {
+  overflow: visible !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+.mockup-wrapper {
+  overflow: visible !important;
+  height: auto !important;
+}
+
+.mockup-content {
+  overflow: visible !important;
+  height: auto !important;
+}
+
+/* Ensure mockup content is not constrained by parent styles */
+.mockup-content * {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Additional isolation for mockup styles */
+.mockup-content .food-delivery-app {
+  isolation: isolate;
+  contain: layout style paint;
+}
+
+/* Prevent mockup bottom nav from affecting main app */
+.mockup-content .mockup-bottom-nav {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  z-index: 1 !important;
+}
+
+/* Ensure footer navigation stays on top */
+.footer-navigation-container {
+  z-index: 9999 !important;
+  position: absolute !important;
+}
+
+footer {
+  z-index: 9999 !important;
+  position: relative;
+}
+
+/* Ensure content doesn't overlap with footer */
+.content {
+  position: relative;
+  z-index: 1;
+}
