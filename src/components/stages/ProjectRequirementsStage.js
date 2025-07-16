@@ -1,19 +1,7 @@
-import React, { useState } from 'react';
-import { readTextFile } from '../../helper';
+import React from 'react';
 
-const ProjectRequirementsStage = ({ workflowData, updateWorkflowData }) => {
-    const { txtFile } = workflowData;
-    const [fileContent, setFileContent] = useState('');
-
-    const handleFileChange = (e) => {
-        const file = e.target.files[0];
-        updateWorkflowData({ txtFile: file });
-        if (file) {
-            readTextFile(file).then(content => {
-                setFileContent(content);
-            });
-        }
-    };
+const ProjectRequirementsStage = ({ workflowData, updateWorkflowData, handleFileUpload }) => {
+    const { txtFile, inputTextContent } = workflowData;
 
     return (
         <div style={{
@@ -66,8 +54,8 @@ const ProjectRequirementsStage = ({ workflowData, updateWorkflowData }) => {
             }}>
                 <input
                     type="file"
-                    accept=".txt"
-                    onChange={handleFileChange}
+                    accept=".txt,.pdf,.xlsx,.docx"
+                    onChange={handleFileUpload}
                     style={{ display: 'none' }}
                     id="file-upload"
                 />
@@ -147,7 +135,7 @@ const ProjectRequirementsStage = ({ workflowData, updateWorkflowData }) => {
                                 fontSize: '12px',
                                 color: '#9CA3AF'
                             }}>
-                                Supported format: .txt
+                                Supported format: .txt, .pdf, .xlsx, .docx
                             </span>
                         </>
                     )}
@@ -155,7 +143,7 @@ const ProjectRequirementsStage = ({ workflowData, updateWorkflowData }) => {
             </div>
 
             {/* Display Uploaded Content */}
-            {fileContent && (
+            {inputTextContent && (
                 <div style={{
                     marginTop: '32px',
                     width: '100%',
@@ -188,7 +176,7 @@ const ProjectRequirementsStage = ({ workflowData, updateWorkflowData }) => {
                             lineHeight: '1.5',
                             margin: 0
                         }}>
-                            {fileContent}
+                            {inputTextContent}
                         </pre>
                     </div>
                 </div>
@@ -197,4 +185,4 @@ const ProjectRequirementsStage = ({ workflowData, updateWorkflowData }) => {
     );
 };
 
-export default ProjectRequirementsStage; 
+export default ProjectRequirementsStage;

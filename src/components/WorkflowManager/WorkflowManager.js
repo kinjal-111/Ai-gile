@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { generateUmlUrl, readExcelFile, readTextFile } from '../../helper';
+import { generateUmlUrl, readExcelFile, readTextFile, readPdfFile, readDocxFile } from '../../helper';
 import Loader from '../../Loader';
 import { getAIResponse } from '../../services/aiService';
 import { getDummyResponse } from '../../services/dummyDataService';
@@ -30,6 +30,9 @@ const WorkflowManager = ({ isDummy }) => {
         umlUrl: "",
         rfd: "",
     });
+
+    // Add a new state to hold the unified text content
+    const [inputTextContent, setInputTextContent] = useState("");
 
     // Helper function to validate and clean AI responses
     const validateAndCleanResponse = (response, promptType) => {
@@ -65,6 +68,61 @@ const WorkflowManager = ({ isDummy }) => {
         }
 
         return cleanedResponse;
+    };
+
+    // Utility to clean up extra spaces and double whitespaces
+    const cleanText = (text) => {
+        // Replace multiple spaces/tabs/newlines with a single space or newline
+        return text
+            .replace(/[ \t]+/g, ' ')      // collapse multiple spaces/tabs to one space
+            .replace(/\n{2,}/g, '\n')     // collapse multiple newlines to one newline
+            .replace(/ +\n/g, '\n')       // remove trailing spaces before newline
+            .replace(/\n +/g, '\n')       // remove leading spaces after newline
+            .trim();
+    };
+
+    // File upload handler for "Upload Requirements File"
+    const handleFileUpload = async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        let textContent = "";
+        if (file.type === "text/plain") {
+            textContent = await readTextFile(file);
+        } else if (
+            file.type === "application/pdf" ||
+            file.name.toLowerCase().endsWith(".pdf")
+        ) {
+            textContent = await readPdfFile(file);
+        } else if (
+            file.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ||
+            file.name.toLowerCase().endsWith(".xlsx")
+        ) {
+            textContent = await readExcelFile(file);
+        } else if (
+            file.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
+            file.name.toLowerCase().endsWith(".docx")
+        ) {
+            textContent = await readDocxFile(file);
+        } else {
+            alert("Unsupported file type. Please upload a .txt, .pdf, .xlsx, or .docx file.");
+            return;
+        }
+
+        // Clean up the text to reduce tokens
+        const cleanedText = cleanText(textContent);
+
+        // Format the text for GPT input
+        const formattedText = `--- File: ${file.name} ---\n${cleanedText}\n--- End of File ---\n`;
+
+        console.log("File content ready for GPT:", formattedText);
+
+        setInputTextContent(formattedText);
+        setWorkflowData(prev => ({
+            ...prev,
+            txtFile: file, // Keep reference if needed
+            inputTextContent: formattedText // Store for GPT input
+        }));
     };
 
     // Generation logic for each stage
@@ -111,7 +169,9 @@ const WorkflowManager = ({ isDummy }) => {
                 if (page === 0) {
                     // Generate Epics & Features
                     let fileContent;
-                    if (workflowData.txtFile) {
+                    if (inputTextContent) {
+                        fileContent = inputTextContent;
+                    } else if (workflowData.txtFile) {
                         fileContent = await readTextFile(workflowData.txtFile);
                     } else {
                         fileContent = "Sample project requirements for a food delivery platform";
@@ -288,6 +348,7 @@ const WorkflowManager = ({ isDummy }) => {
                         workflowData={workflowData}
                         updateWorkflowData={updateWorkflowData}
                         setIsLoading={setIsLoading}
+                        handleFileUpload={handleFileUpload} // <-- Add this line
                     />
                 </div>
             </div>

@@ -25,7 +25,7 @@ export const readExcelFile = (file) => {
             sheet.data.map((row) => row.join("\t")).join("\n")
         )
         .join("\n\n");
-
+      debugger
       resolve(formattedText);
     };
     reader.onerror = (error) => reject(error);
@@ -40,6 +40,35 @@ export const readTextFile = (file) => {
     reader.onerror = (error) => reject(error);
     reader.readAsText(file);
   });
+};
+
+// PDF reading helper using pdfjs-dist
+export const readPdfFile = async (file) => {
+  // Dynamically import pdfjs-dist
+  const pdfjsLib = await import('pdfjs-dist/build/pdf');
+  if (pdfjsLib.GlobalWorkerOptions) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.js`;
+  }
+
+  const arrayBuffer = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+
+  let text = '';
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i);
+    const content = await page.getTextContent();
+    text += content.items.map(item => item.str).join(' ') + '\n';
+  }
+  return text;
+};
+
+// DOCX reading helper using mammoth
+export const readDocxFile = async (file) => {
+  const mammoth = await import('mammoth');
+  const arrayBuffer = await file.arrayBuffer();
+  // Ignore images, extract only text
+  const result = await mammoth.extractRawText({ arrayBuffer });
+  return result.value.trim();
 };
 
 export const generateUmlUrl = (umlCode, setUmlUrl) => {

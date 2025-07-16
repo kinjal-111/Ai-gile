@@ -7,7 +7,7 @@ import ScreenMockupsStage from './stages/ScreenMockupsStage/ScreenMockupsStage';
 import TechnicalDesignStage from './stages/TechnicalDesignStage/TechnicalDesignStage';
 import UserStoriesStage from './stages/UserStoriesStage/UserStoriesStage';
 
-const StageContainer = ({ page, workflowData, updateWorkflowData, setIsLoading }) => {
+const StageContainer = ({ page, workflowData, updateWorkflowData, setIsLoading, handleFileUpload }) => {
     const renderStage = () => {
         switch (page) {
             case 0:
@@ -16,6 +16,7 @@ const StageContainer = ({ page, workflowData, updateWorkflowData, setIsLoading }
                         workflowData={workflowData}
                         updateWorkflowData={updateWorkflowData}
                         setIsLoading={setIsLoading}
+                        handleFileUpload={handleFileUpload}
                     />
                 );
             case 1:
@@ -74,4 +75,4 @@ const StageContainer = ({ page, workflowData, updateWorkflowData, setIsLoading }
     return renderStage();
 };
 
-export default StageContainer; 
+export default StageContainer;
