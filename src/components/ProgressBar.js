@@ -1,7 +1,8 @@
 import React from 'react';
 
 const ProgressBar = ({ page }) => {
-    const progressPercentage = ((page + 1) / 6) * 100 + 4.4;
+    const totalPages = 7; // 0-based index, so 7 pages (0-6)
+    const progressPercentage = (page / (totalPages - 1)) * 100;
 
     return (
         <div className="progress-bar-container">
@@ -13,4 +14,4 @@ const ProgressBar = ({ page }) => {
     );
 };
 
-export default ProgressBar; 
+export default ProgressBar;

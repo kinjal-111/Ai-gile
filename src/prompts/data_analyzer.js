@@ -73,6 +73,7 @@ entity "PasswordReset" as PWR {
     status
 }
 
+
 USR ||--|| ACC
 USR ||--o{ PWR
 
