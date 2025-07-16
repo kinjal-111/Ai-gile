@@ -7,13 +7,20 @@ import SCREEN_MOCKUP_PROMPT from "../prompts/screen_mockup";
 import TECHNICAL_DESIGN_PROMPT from "../prompts/technical_design";
 
 export const getOpenAIResponse = async (userInput, prompt) => {
-  const openAIApiKey = import.meta.env.VITE_OPENAI_API_KEY;
+  // Use Create React App's process.env for env variables
+  const openAIApiKey = process.env.REACT_APP_OPENAI_API_KEY;
+
   if (!openAIApiKey) {
     throw new Error(
-      "OpenAI API key is not defined in the environment variables."
+      "OpenAI API key is not defined. Ensure REACT_APP_OPENAI_API_KEY is set in your .env file at the project root, prefixed with REACT_APP_, and restart the dev server."
     );
   }
-  const apiUrl = "https://api.openai.com/v1/chat/completions";
+
+  const openAIEndpoint = process.env.REACT_APP_OPENAI_ENDPOINT;
+  const openAIApiVersion = process.env.REACT_APP_OPENAI_API_VERSION;
+  const openAIDeployment = process.env.REACT_APP_OPENAI_DEPLOYMENT;
+
+  const apiUrl = `${openAIEndpoint}/openai/deployments/${openAIDeployment}/chat/completions?api-version=${openAIApiVersion}`;
 
   let systemPrompt = "";
 
@@ -51,7 +58,7 @@ export const getOpenAIResponse = async (userInput, prompt) => {
     const response = await axios.post(apiUrl, payload, {
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${openAIApiKey}`,
+        "api-key": openAIApiKey,
       },
     });
 

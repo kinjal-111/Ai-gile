@@ -131,6 +131,7 @@ const WorkflowManager = ({ isDummy }) => {
                     } else {
                         fileContent = workflowData.rfd || "Sample epics and features data";
                     }
+                    debugger
                     response = await getAIResponse(fileContent, "data_analyzer");
                     const cleanedResponse = validateAndCleanResponse(response, 'data_analyzer');
                     if (cleanedResponse) {
@@ -235,7 +236,7 @@ const WorkflowManager = ({ isDummy }) => {
         nextLabel = 'Finish';
     }
 
-    // For stages that require generation, Next triggers generation, otherwise just goes to next
+    // For stages that require generation, Next always triggers generation for pages 0-4
     const onNext = () => {
         console.log('onNext called - page:', page, 'isDummy:', isDummy);
         console.log('Current workflowData:', {
@@ -246,17 +247,11 @@ const WorkflowManager = ({ isDummy }) => {
             additionalHtmlContent1: !!workflowData.additionalHtmlContent1
         });
 
-        if (
-            (page === 0 && (workflowData.txtFile || isDummy) && !workflowData.rfd) ||
-            (page === 1 && (workflowData.rfd || isDummy) && !workflowData.plantUMLCode) ||
-            (page === 2 && (workflowData.plantUMLCode || isDummy) && !workflowData.htmlContent) ||
-            (page === 3 && (workflowData.htmlContent || isDummy) && !workflowData.additionalHtmlContent) ||
-            (page === 4 && (workflowData.additionalHtmlContent || isDummy) && !workflowData.additionalHtmlContent1)
-        ) {
-            console.log('Triggering handleGenerateAndContinue');
+        if (page >= 0 && page <= 4) {
+            // Always trigger generation for pages 0-4
             handleGenerateAndContinue();
         } else {
-            console.log('Triggering handleNext');
+            // For summary/finish pages, just go to next
             handleNext();
         }
     };
@@ -309,4 +304,4 @@ const WorkflowManager = ({ isDummy }) => {
     );
 };
 
-export default WorkflowManager; 
+export default WorkflowManager;
