@@ -44,12 +44,12 @@ Expected Output Format:
 }
 
 Quality Checklist:
-1. Each epic represents 2-3 months of work
+1. Each epic represents 2-3 months of work, so should be 8-10 epics total
 2. Features are specific and measurable
 3. Descriptions include what, how, and why
 4. No technical jargon in descriptions
 5. Each feature provides clear business value
-6. 3-7 features per epic
+6. 7 features per epic
 `;
 
 export default RFD_PROMPT;
