@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { generateUmlUrl, readExcelFile, readTextFile, readPdfFile, readDocxFile } from '../../helper';
+import { generateUmlUrl, readExcelFile, readTextFile, readPdfFile } from '../../helper';
 import Loader from '../../Loader';
 import { getAIResponse } from '../../services/aiService';
 import { getDummyResponse } from '../../services/dummyDataService';
@@ -103,6 +103,8 @@ const WorkflowManager = ({ isDummy }) => {
             file.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
             file.name.toLowerCase().endsWith(".docx")
         ) {
+            // Dynamically import and use readDocxFile
+            const { readDocxFile } = await import('../../helper');
             textContent = await readDocxFile(file);
         } else {
             alert("Unsupported file type. Please upload a .txt, .pdf, .xlsx, or .docx file.");
