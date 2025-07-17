@@ -8,12 +8,13 @@ const DataToggle = ({ isDummy, setIsDummy }) => {
     return (
         <div style={{
             position: 'fixed',
+            display: 'none',
             top: '20px',
             right: '20px',
             zIndex: 1000,
             padding: '8px 20px', // <-- updated padding
             borderRadius: '8px',
-            display: 'flex',
+            // display: 'flex',
             alignItems: 'center',
             gap: '8px',
             fontSize: '14px'

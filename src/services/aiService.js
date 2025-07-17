@@ -2,7 +2,7 @@ import { getDummyResponse } from "./dummyDataService";
 import { getOpenAIResponse } from "./openaiService";
 
 // Global toggle state - can be controlled from App component
-let useDummyData = false;
+let useDummyData = true;
 
 export const setUseDummyData = (value) => {
     useDummyData = value;

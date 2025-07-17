@@ -162,33 +162,43 @@ const EpicsFeaturesStage = ({ workflowData, updateWorkflowData }) => {
     };
 
     return (
-        <div className="screen screen--wide-table" style={{ position: 'relative', maxHeight: 'calc(100vh - 220px)', overflowY: 'auto' }}>
+        <>
             <div style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
+                position: 'sticky',
+                top: 0,
+                zIndex: 10,
+                background: 'transparent',
+                padding: '24px 0 0 0',
                 width: '100%',
-                marginBottom: '16px',
-                paddingTop: '32px',
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
             }}>
-                <h2>Epics and Features</h2>
+                <h2 style={{
+                    fontSize: '28px',
+                    fontWeight: 700,
+                    color: '#1A1A1A',
+                    marginBottom: '32px',
+                    textAlign: 'center'
+                }}>Epics and Features</h2>
                 <div style={{
                     display: 'flex',
                     gap: '8px',
                     alignItems: 'center',
+                    paddingRight: '16px',
                 }}>
                     <button
                         onClick={downloadExcelFile}
                         disabled={flattenedDataForExcel.length === 0}
                         style={{
-                            background: flattenedDataForExcel.length === 0 ? '#9CA3AF' : 'rgb(0, 92, 62)',
+                            background: flattenedDataForExcel.length === 0 ? '#9CA3AF' : '#10b981',
                             color: 'white',
                             border: 'none',
                             borderRadius: '6px',
                             padding: '8px 16px',
                             boxShadow: '0 1px 1px rgba(0,0,0,0.04)',
                             cursor: flattenedDataForExcel.length === 0 ? 'not-allowed' : 'pointer',
-                            fontWeight: '600',
                             transition: 'background 0.2s',
                         }}
                     >
@@ -204,7 +214,6 @@ const EpicsFeaturesStage = ({ workflowData, updateWorkflowData }) => {
                         cursor: 'pointer',
                         marginBottom: 0,
                         display: 'flex',
-                        fontWeight: '600',
                         alignItems: 'center',
                     }}>
                         <input
@@ -226,64 +235,161 @@ const EpicsFeaturesStage = ({ workflowData, updateWorkflowData }) => {
                             padding: '8px 16px',
                             boxShadow: '0 1px 1px rgba(0,0,0,0.04)',
                             cursor: !excelFile ? 'not-allowed' : 'pointer',
-                            fontWeight: '600',
                             transition: 'background 0.2s',
+                            marginRight: '8px',
                         }}
                     >
                         Refresh
                     </button>
                 </div>
             </div>
-            {excelFile && (
-                <div className="small-text" style={{ color: '#059669', marginBottom: '8px', marginTop: '-8px' }}>
-                    File uploaded: {excelFile.name}
-                </div>
-            )}
-            {uploadError && (
-                <div className="small-text" style={{ color: '#ef4444', marginBottom: '8px' }}>{uploadError}</div>
-            )}
-            {dataError && (
-                <div className="small-text" style={{ color: '#ef4444', marginBottom: '8px' }}>{dataError}</div>
-            )}
-            <div className="table-scroll-wrapper" style={{ marginTop: 0, width: '100%' }}>
-                {flattenedDataForTable.length > 0 ? (
-                    <table className="table table-bordered" style={{ width: '100%' }}>
-                        <thead>
-                            <tr>
-                                <th style={{ width: '30%' }}>Epic</th>
-                                <th>Features</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {flattenedDataForTable.map((row, index) => (
-                                <tr key={index}>
-                                    {row.Epic && <td rowSpan={row.RowSpan}>{row.Epic}</td>}
-                                    <td>{row.Feature}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                ) : (
-                    <div style={{
-                        display: 'flex',
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        height: '200px',
-                        textAlign: 'center'
-                    }}>
-                        <div>
-                            <p className="small-text" style={{ color: '#86868b', marginBottom: '8px' }}>
-                                {dataError ? 'Data format error detected.' : 'No epics and features data available.'}
-                            </p>
-                            <p className="small-text" style={{ color: '#86868b' }}>
-                                Please go back to the previous stage and generate epics & features first.
-                            </p>
-                        </div>
+            <div className="screen screen--wide-table" style={{ position: 'relative', maxHeight: 'calc(100vh - 400px)', overflowY: 'auto', overflowX: 'hidden', background: '#FFFFFF', padding: '32px 0' }}>
+                {excelFile && (
+                    <div className="small-text" style={{ color: '#059669', marginBottom: '8px', marginTop: '-8px' }}>
+                        File uploaded: {excelFile.name}
                     </div>
                 )}
+                {uploadError && (
+                    <div className="small-text" style={{ color: '#ef4444', marginBottom: '8px' }}>{uploadError}</div>
+                )}
+                {dataError && (
+                    <div className="small-text" style={{ color: '#ef4444', marginBottom: '8px' }}>{dataError}</div>
+                )}
+                <div style={{
+                    marginTop: 0,
+                    width: '100%',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '32px',
+                    justifyContent: 'center',
+                    alignItems: 'flex-start',
+                    padding: '0 32px',
+                    overflowY: 'auto',
+                }}>
+                    {flattenedDataForTable.length > 0 && rfd ? (() => {
+                        // Group features by Epic
+                        let data = typeof rfd === "string" ? JSON.parse(rfd) : rfd;
+                        return data.epics.map((epic, idx) => (
+                            <div
+                                key={epic.Epic + idx}
+                                style={{
+                                    background: '#F7F9FC',
+                                    borderRadius: '10px',
+                                    boxShadow: '0 4px 16px 0 rgba(60, 60, 60, 0.16)',
+                                    borderLeft: '6px solid #73B695',
+                                    width: 380,
+                                    minWidth: 280,
+                                    maxWidth: 420,
+                                    flex: '1 1 380px',
+                                    padding: '32px 32px 28px 32px',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '22px',
+                                    transition: 'box-shadow 0.22s cubic-bezier(.4,0,.2,1), border 0.2s, overflow 0.2s',
+                                    position: 'relative',
+                                    alignItems: 'flex-start',
+                                    cursor: 'default',
+                                    boxSizing: 'border-box',
+                                    overflowY: 'hidden',
+                                    maxHeight: '400px',
+                                }}
+                                onMouseEnter={e => {
+                                    e.currentTarget.style.boxShadow = '0 12px 32px 0 rgba(60, 60, 60, 0.22)';
+                                    e.currentTarget.style.borderLeft = '6px solid #005C3E';
+                                    e.currentTarget.style.overflowY = 'auto';
+                                }}
+                                onMouseLeave={e => {
+                                    e.currentTarget.style.boxShadow = '0 4px 16px 0 rgba(60, 60, 60, 0.16)';
+                                    e.currentTarget.style.borderLeft = '6px solid #73B695';
+                                    e.currentTarget.style.overflowY = 'hidden';
+                                }}
+                            >
+                                <div style={{
+                                    fontWeight: 800,
+                                    fontSize: '1.35rem',
+                                    color: '#005C3E',
+                                    marginBottom: '0',
+                                    letterSpacing: '-0.5px',
+                                    fontFamily: 'inherit',
+                                    lineHeight: 1.2,
+                                }}>{epic.Epic}</div>
+                                <div style={{
+                                    width: '100%',
+                                    height: '1px',
+                                    background: '#F0F3F7',
+                                    margin: '0',
+                                    borderRadius: '2px',
+                                }} />
+                                <ul style={{
+                                    listStyle: 'none',
+                                    padding: 0,
+                                    margin: 0,
+                                    width: '100%',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '18px',
+                                }}>
+                                    {epic.Features.map((feature, fidx) => (
+                                        <li key={fidx} style={{
+                                            display: 'flex',
+                                            alignItems: 'flex-start',
+                                            gap: '12px',
+                                            fontSize: '15.5px',
+                                            color: '#1d1d1f',
+                                            fontWeight: 500,
+                                            lineHeight: 1.5,
+                                        }}>
+                                            <span style={{
+                                                display: 'inline-flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                width: 22,
+                                                height: 22,
+                                                borderRadius: '50%',
+                                                background: '#E6F4ED',
+                                                color: '#007A3E',
+                                                fontSize: '15px',
+                                                fontWeight: 700,
+                                                flexShrink: 0,
+                                                marginTop: '2px',
+                                            }}>
+                                                <svg width="14" height="14" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M5 10.5L9 14.5L15 7.5" stroke="#007A3E" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
+                                            </span>
+                                            <span style={{
+                                                wordBreak: 'break-word',
+                                                whiteSpace: 'normal',
+                                                flex: 1,
+                                            }}>{feature}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ));
+                    })() : (
+                        <div style={{
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            height: '200px',
+                            textAlign: 'center',
+                            width: '100%'
+                        }}>
+                            <div>
+                                <p className="small-text" style={{ color: '#86868b', marginBottom: '8px' }}>
+                                    {dataError ? 'Data format error detected.' : 'No epics and features data available.'}
+                                </p>
+                                <p className="small-text" style={{ color: '#86868b' }}>
+                                    Please go back to the previous stage and generate epics & features first.
+                                </p>
+                            </div>
+                        </div>
+                    )}
+                </div>
             </div>
-        </div>
+        </>
     );
 };
 
-export default EpicsFeaturesStage; 
+export default EpicsFeaturesStage;

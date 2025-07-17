@@ -108,11 +108,11 @@ const AppleSidebar = ({ page, setPage, visitedPages }) => {
                             else if (hoveredIdx === idx && !isLocked) pillBg = COLORS.hover;
                             // Text color logic
                             let textColor = isLocked ? COLORS.faded : COLORS.text;
-                            let fontWeight = isActive ? 700 : 500;
+                            let fontWeight = 700;
                             // Checkmark circle logic
                             let circleBg = isActive ? COLORS.text : isVisited ? COLORS.sidebar : COLORS.muted;
                             let circleColor = isActive ? COLORS.active : isVisited ? COLORS.text : COLORS.faded;
-                            let circleBorder = isActive ? `2px solid ${COLORS.active}` : 'none';
+                            let circleBorder = isActive ? `2px solid  ${COLORS.active}` : 'none';
                             let circleShadow = isActive ? '0 2px 8px 0 rgba(115, 182, 149, 0.18)' : 'none';
                             let cursor = isLocked ? 'not-allowed' : 'pointer';
                             let opacity = isLocked ? 0.7 : 1;
@@ -156,7 +156,7 @@ const AppleSidebar = ({ page, setPage, visitedPages }) => {
                                             alignItems: 'center',
                                             justifyContent: 'center',
                                             fontSize: '16px',
-                                            fontWeight: 700,
+                                            fontWeight: 1000,
                                             marginRight: '14px',
                                             border: circleBorder,
                                             boxShadow: circleShadow,

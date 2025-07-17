@@ -10,7 +10,7 @@ const FinalReportStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
                 <div style={{
                     padding: '20px',
                     textAlign: 'center',
-                    color: '#86868b',
+                    color: 'white',
                     fontStyle: 'italic'
                 }}>
                     {fallbackMessage}
@@ -32,7 +32,7 @@ const FinalReportStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
                 <div style={{
                     padding: '20px',
                     textAlign: 'center',
-                    color: '#86868b',
+                    color: 'white',
                     fontStyle: 'italic'
                 }}>
                     No epics and features data available
@@ -118,11 +118,12 @@ const FinalReportStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
     return (
         <div style={{
             maxHeight: 'calc(100vh - 260px)',
-            overflowY: 'auto',
+            overflowY: 'inherit',
             padding: '24px',
-            background: '#FFFFFF',
+            background: 'transparent',
             width: '100%',
             overflowX: 'hidden',
+            
         }}>
             <h1 style={{
                 fontSize: '28px',
@@ -135,13 +136,29 @@ const FinalReportStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
             </h1>
 
             {/* Epics and Features */}
-            <div style={{
-                marginBottom: '24px',
-                padding: '24px',
-                background: '#FFFFFF',
-                borderRadius: '8px',
-                border: '1px solid #E5E7EB'
-            }}>
+            <div
+                style={{
+                    marginBottom: '32px',
+                    padding: '4px 32px 32px 32px', // further reduced top padding for all cards
+                    background: 'white',
+                    borderRadius: '12px',
+                    border: '1px solid #E5E7EB',
+                    borderLeft: '5px solid #73B695',
+                    boxShadow: '0 2px 12px 0 rgba(60,60,60,0.07)',
+                    transition: 'box-shadow 0.22s cubic-bezier(.4,0,.2,1), transform 0.18s cubic-bezier(.4,0,.2,1), border-left 0.18s cubic-bezier(.4,0,.2,1)',
+                    cursor: 'default',
+                }}
+                onMouseEnter={e => {
+                    e.currentTarget.style.boxShadow = '0 8px 32px 0 rgba(60,60,60,0.13)';
+                    e.currentTarget.style.transform = 'scale(1.012)';
+                    e.currentTarget.style.borderLeft = '5px solid #005C3E';
+                }}
+                onMouseLeave={e => {
+                    e.currentTarget.style.boxShadow = '0 2px 12px 0 rgba(60,60,60,0.07)';
+                    e.currentTarget.style.transform = 'scale(1)';
+                    e.currentTarget.style.borderLeft = '5px solid #73B695';
+                }}
+            >
                 <h2 style={{
                     fontSize: '20px',
                     fontWeight: '600',
@@ -154,7 +171,7 @@ const FinalReportStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
                     maxHeight: '300px',
                     overflow: 'auto',
                     padding: '16px',
-                    background: '#F9FAFB',
+                    background: 'white',
                     borderRadius: '6px'
                 }}>
                     {renderEpicsData()}
@@ -162,13 +179,29 @@ const FinalReportStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
             </div>
 
             {/* Database Design */}
-            <div style={{
-                marginBottom: '24px',
-                padding: '24px',
-                background: '#FFFFFF',
-                borderRadius: '8px',
-                border: '1px solid #E5E7EB'
-            }}>
+            <div
+                style={{
+                    marginBottom: '32px',
+                    padding: '4px 32px 32px 32px', // further reduced top padding for all cards
+                    background: 'white',
+                    borderRadius: '12px',
+                    border: '1px solid #E5E7EB',
+                    borderLeft: '5px solid #73B695',
+                    boxShadow: '0 2px 12px 0 rgba(60,60,60,0.07)',
+                    transition: 'box-shadow 0.22s cubic-bezier(.4,0,.2,1), transform 0.18s cubic-bezier(.4,0,.2,1), border-left 0.18s cubic-bezier(.4,0,.2,1)',
+                    cursor: 'default',
+                }}
+                onMouseEnter={e => {
+                    e.currentTarget.style.boxShadow = '0 8px 32px 0 rgba(60,60,60,0.13)';
+                    e.currentTarget.style.transform = 'scale(1.012)';
+                    e.currentTarget.style.borderLeft = '5px solid #005C3E';
+                }}
+                onMouseLeave={e => {
+                    e.currentTarget.style.boxShadow = '0 2px 12px 0 rgba(60,60,60,0.07)';
+                    e.currentTarget.style.transform = 'scale(1)';
+                    e.currentTarget.style.borderLeft = '5px solid #73B695';
+                }}
+            >
                 <h2 style={{
                     fontSize: '20px',
                     fontWeight: '600',
@@ -180,12 +213,9 @@ const FinalReportStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
                 <div style={{
                     maxHeight: '400px',
                     overflow: 'auto',
-                    padding: '16px',
-                    background: '#F9FAFB',
-                    borderRadius: '6px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
+                    padding: '24px 16px 16px 16px', // top padding only
+                    background: 'white',
+                    borderRadius: '6px'
                 }}>
                     {umlUrl ? (
                         <img
@@ -194,30 +224,41 @@ const FinalReportStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
                             style={{
                                 maxWidth: '100%',
                                 maxHeight: '100%',
-                                height: 'auto'
+                                height: 'auto',
+                                display: 'block',
+                                margin: '0 auto' // center horizontally
                             }}
                         />
                     ) : (
-                        <div style={{
-                            padding: '20px',
-                            textAlign: 'center',
-                            color: '#86868b',
-                            fontStyle: 'italic'
-                        }}>
-                            No database design available
-                        </div>
+                        <div style={{ color: '#86868b', textAlign: 'center' }}>No database design available</div>
                     )}
                 </div>
             </div>
 
             {/* User Stories */}
-            <div style={{
-                marginBottom: '24px',
-                padding: '24px',
-                background: '#FFFFFF',
-                borderRadius: '8px',
-                border: '1px solid #E5E7EB'
-            }}>
+            <div
+                style={{
+                    marginBottom: '32px',
+                    padding: '4px 32px 32px 32px', // further reduced top padding for all cards
+                    background: 'white',
+                    borderRadius: '12px',
+                    border: '1px solid #E5E7EB',
+                    borderLeft: '5px solid #73B695',
+                    boxShadow: '0 2px 12px 0 rgba(60,60,60,0.07)',
+                    transition: 'box-shadow 0.22s cubic-bezier(.4,0,.2,1), transform 0.18s cubic-bezier(.4,0,.2,1), border-left 0.18s cubic-bezier(.4,0,.2,1)',
+                    cursor: 'default',
+                }}
+                onMouseEnter={e => {
+                    e.currentTarget.style.boxShadow = '0 8px 32px 0 rgba(60,60,60,0.13)';
+                    e.currentTarget.style.transform = 'scale(1.012)';
+                    e.currentTarget.style.borderLeft = '5px solid #005C3E';
+                }}
+                onMouseLeave={e => {
+                    e.currentTarget.style.boxShadow = '0 2px 12px 0 rgba(60,60,60,0.07)';
+                    e.currentTarget.style.transform = 'scale(1)';
+                    e.currentTarget.style.borderLeft = '5px solid #73B695';
+                }}
+            >
                 <h2 style={{
                     fontSize: '20px',
                     fontWeight: '600',
@@ -230,7 +271,7 @@ const FinalReportStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
                     maxHeight: '300px',
                     overflow: 'auto',
                     padding: '16px',
-                    background: '#F9FAFB',
+                    background: 'white',
                     borderRadius: '6px'
                 }}>
                     {renderHtmlContent(htmlContent, 'No user stories available')}
@@ -238,13 +279,29 @@ const FinalReportStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
             </div>
 
             {/* Technical Design */}
-            <div style={{
-                marginBottom: '24px',
-                padding: '24px',
-                background: '#FFFFFF',
-                borderRadius: '8px',
-                border: '1px solid #E5E7EB'
-            }}>
+            <div
+                style={{
+                    marginBottom: '32px',
+                    padding: '4px 32px 32px 32px', // further reduced top padding for all cards
+                    background: 'white',
+                    borderRadius: '12px',
+                    border: '1px solid #E5E7EB',
+                    borderLeft: '5px solid #73B695',
+                    boxShadow: '0 2px 12px 0 rgba(60,60,60,0.07)',
+                    transition: 'box-shadow 0.22s cubic-bezier(.4,0,.2,1), transform 0.18s cubic-bezier(.4,0,.2,1), border-left 0.18s cubic-bezier(.4,0,.2,1)',
+                    cursor: 'default',
+                }}
+                onMouseEnter={e => {
+                    e.currentTarget.style.boxShadow = '0 8px 32px 0 rgba(60,60,60,0.13)';
+                    e.currentTarget.style.transform = 'scale(1.012)';
+                    e.currentTarget.style.borderLeft = '5px solid #005C3E';
+                }}
+                onMouseLeave={e => {
+                    e.currentTarget.style.boxShadow = '0 2px 12px 0 rgba(60,60,60,0.07)';
+                    e.currentTarget.style.transform = 'scale(1)';
+                    e.currentTarget.style.borderLeft = '5px solid #73B695';
+                }}
+            >
                 <h2 style={{
                     fontSize: '20px',
                     fontWeight: '600',
@@ -257,7 +314,7 @@ const FinalReportStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
                     maxHeight: '300px',
                     overflow: 'auto',
                     padding: '16px',
-                    background: '#F9FAFB',
+                    background: 'white',
                     borderRadius: '6px'
                 }}>
                     {renderHtmlContent(additionalHtmlContent, 'No technical design available')}
@@ -265,12 +322,29 @@ const FinalReportStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
             </div>
 
             {/* Screen Mockups */}
-            <div style={{
-                padding: '24px',
-                background: '#FFFFFF',
-                borderRadius: '8px',
-                border: '1px solid #E5E7EB'
-            }}>
+            <div
+                style={{
+                    marginBottom: '32px',
+                    padding: '4px 32px 32px 32px', // further reduced top padding for all cards
+                    background: 'white',
+                    borderRadius: '12px',
+                    border: '1px solid #E5E7EB',
+                    borderLeft: '5px solid #73B695',
+                    boxShadow: '0 2px 12px 0 rgba(60,60,60,0.07)',
+                    transition: 'box-shadow 0.22s cubic-bezier(.4,0,.2,1), transform 0.18s cubic-bezier(.4,0,.2,1), border-left 0.18s cubic-bezier(.4,0,.2,1)',
+                    cursor: 'default',
+                }}
+                onMouseEnter={e => {
+                    e.currentTarget.style.boxShadow = '0 8px 32px 0 rgba(60,60,60,0.13)';
+                    e.currentTarget.style.transform = 'scale(1.012)';
+                    e.currentTarget.style.borderLeft = '5px solid #005C3E';
+                }}
+                onMouseLeave={e => {
+                    e.currentTarget.style.boxShadow = '0 2px 12px 0 rgba(60,60,60,0.07)';
+                    e.currentTarget.style.transform = 'scale(1)';
+                    e.currentTarget.style.borderLeft = '5px solid #73B695';
+                }}
+            >
                 <h2 style={{
                     fontSize: '20px',
                     fontWeight: '600',
@@ -283,7 +357,7 @@ const FinalReportStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
                     maxHeight: '400px',
                     overflow: 'auto',
                     padding: '16px',
-                    background: '#F9FAFB',
+                    background: 'white',
                     borderRadius: '6px'
                 }}>
                     {renderHtmlContent(additionalHtmlContent1, 'No screen mockups available')}
@@ -293,4 +367,4 @@ const FinalReportStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
     );
 };
 
-export default FinalReportStage; 
+export default FinalReportStage;
