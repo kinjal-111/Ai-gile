@@ -1,11 +1,12 @@
 const SCREEN_MOCKUP_PROMPT = `Generate a high-fidelity HTML mockup for the application described in the technical design document. Create a single HTML file with COMPLETE CSS ISOLATION that will NEVER conflict with any parent container.
 
 CRITICAL ISOLATION REQUIREMENTS:
-- Use a unique container class (e.g., .food-delivery-app) to namespace all styles
+- Use a unique container class to namespace all styles
 - All CSS selectors must be prefixed with the container class
 - Use specific class names that won't conflict with parent styles
 - Avoid generic class names like .header, .nav, .button - use specific names like .mockup-header, .mockup-nav, .mockup-button
 
+the below code is just an example and is not to be used in the actual deployment
 CSS Structure (MANDATORY):
 .food-delivery-app {
     /* Main container with unique namespace */
@@ -33,6 +34,7 @@ CSS Structure (MANDATORY):
 }
 
 /* Continue with all other elements using .food-delivery-app prefix */
+the example code ends here
 
 Design System:
 - Colors: Primary (#007AFF), Secondary (#6b7280), Background (#ffffff), Text (#1d1d1f)

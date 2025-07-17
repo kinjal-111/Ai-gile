@@ -41,17 +41,13 @@ const WorkflowManager = ({ isDummy }) => {
             return null;
         }
 
-        // Clean the response
         let cleanedResponse = response.trim();
 
-        // For JSON responses (like rfp_analyzer), ensure it's valid JSON
         if (promptType === 'rfp_analyzer') {
             try {
-                // Try to parse as JSON to validate
                 JSON.parse(cleanedResponse);
             } catch (error) {
                 console.error(`Invalid JSON response for ${promptType}:`, error);
-                // Try to extract JSON from the response if it's wrapped in other text
                 const jsonMatch = cleanedResponse.match(/\{[\s\S]*\}/);
                 if (jsonMatch) {
                     try {
@@ -64,6 +60,32 @@ const WorkflowManager = ({ isDummy }) => {
                 } else {
                     return null;
                 }
+            }
+        }
+        // Handle PlantUML code cleanup
+        else if (promptType === 'data_analyzer') {
+            const plantumlMatch = cleanedResponse.match(/@startuml[\s\S]*?@enduml/);
+            if (plantumlMatch) {
+                cleanedResponse = plantumlMatch[0];
+            } else {
+                console.warn(`No valid PlantUML diagram found in response for ${promptType}`);
+                return null;
+            }
+        }
+        else if (promptType === 'epics' || promptType === 'technical_design' || promptType === 'screen_mockup') {
+            // Accept if starts with <!DOCTYPE html>, <html>, <style>, <div>, etc.
+            const htmlStartMatch = cleanedResponse.match(/^(\s*<!DOCTYPE html>|<html>|<style>|<div>)/i);
+            if (htmlStartMatch) {
+                // Accept as is
+                return cleanedResponse;
+            }
+            // Fallback: try to extract main HTML block
+            const htmlBlockMatch = cleanedResponse.match(/<style[\s\S]*<\/div>\s*<\/div>\s*<\/div>/);
+            if (htmlBlockMatch) {
+                cleanedResponse = htmlBlockMatch[0];
+            } else {
+                console.warn(`No valid HTML block found in response for ${promptType}`);
+                return null;
             }
         }
 
@@ -223,7 +245,9 @@ const WorkflowManager = ({ isDummy }) => {
                     }
                 } else if (page === 4) {
                     // Generate Screen Mockups
-                    response = await getAIResponse(workflowData.additionalHtmlContent, "screen_mockup");
+                    const screenMockupInput = workflowData.additionalHtmlContent + "\n" + workflowData.htmlContent;
+                    console.log('Screen Mockup input:', screenMockupInput);
+                    response = await getAIResponse(screenMockupInput, "screen_mockup");
                     const cleanedResponse = validateAndCleanResponse(response, 'screen_mockup');
                     if (cleanedResponse) {
                         newData.additionalHtmlContent1 = cleanedResponse;
