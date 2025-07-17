@@ -1,4 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
+
+const COLORS = {
+    sidebar: '#005C3E',      // Sidebar background
+    active: '#73B695',       // Active pill
+    hover: 'rgba(115,182,149,0.18)', // Hover pill
+    text: '#ffffff',         // White text
+    faded: 'rgba(255,255,255,0.5)',  // Faded for locked
+    muted: '#E5E7EB',        // Muted for locked circle
+};
 
 const STAGES = [
     'Project Requirements',
@@ -11,121 +20,196 @@ const STAGES = [
 ];
 
 const AppleSidebar = ({ page, setPage, visitedPages }) => {
+    // Track hovered pill for hover effect
+    const [hoveredIdx, setHoveredIdx] = useState(null);
+
     return (
         <div style={{
-            width: '260px',
-            background: '#ffffff',
-            borderRight: '0.5px solid rgba(0, 0, 0, 0.1)',
-            padding: '24px 0',
+            width: '270px',
+            background: COLORS.sidebar,
+            borderRight: `1.5px solid ${COLORS.sidebar}`,
+            padding: '0',
             height: '100vh',
             position: 'fixed',
             left: 0,
             top: 0,
             overflowY: 'auto',
             fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif',
+            boxShadow: '2px 0 16px 0 rgba(0, 92, 62, 0.08)',
+            display: 'flex',
+            flexDirection: 'column',
         }}>
+            {/* Logo/Brand */}
             <div style={{
-                padding: '0 20px 24px 20px',
-                borderBottom: '0.5px solid rgba(0, 0, 0, 0.06)',
-                marginBottom: '16px',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '32px 0 24px 0',
+                borderBottom: `1.5px solid ${COLORS.sidebar}`,
+                background: COLORS.sidebar,
             }}>
-                <h2 style={{
-                    fontSize: '17px',
-                    fontWeight: '600',
-                    color: '#1d1d1f',
-                    margin: '0 0 4px 0',
-                    letterSpacing: '-0.01em',
-                }}>
-                    Workflow Progress
-                </h2>
-                <p style={{
-                    fontSize: '13px',
-                    color: '#86868b',
-                    margin: 0,
-                    lineHeight: '1.3',
-                }}>
-                    Complete each stage to generate your project artifacts
-                </p>
+                <img
+                    src={process.env.PUBLIC_URL + '/countrylogo.png'}
+                    alt="Country Financial Logo"
+                    style={{
+                        width: '170px',
+                        height: 'auto',
+                        display: 'block',
+                        marginBottom: '2px',
+                        objectFit: 'contain',
+                        marginLeft: 0,
+                    }}
+                />
             </div>
 
-            <nav style={{
-                padding: '0 8px',
+            {/* Unified Progress, Navigation, and Footer */}
+            <div style={{
+                background: COLORS.sidebar,
+                flex: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                minHeight: 0,
             }}>
-                {STAGES.map((stage, idx) => (
-                    <button
-                        key={stage}
-                        disabled={!visitedPages[idx]}
-                        onClick={() => visitedPages[idx] && setPage(idx)}
-                        style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            padding: '8px 12px',
-                            borderRadius: '6px',
-                            border: 'none',
-                            background: page === idx
-                                ? 'rgba(0, 122, 255, 0.08)'
-                                : 'transparent',
-                            color: page === idx
-                                ? '#007AFF'
-                                : visitedPages[idx]
-                                    ? '#1d1d1f'
-                                    : '#86868b',
-                            fontSize: '14px',
-                            fontWeight: page === idx ? '500' : '400',
-                            cursor: visitedPages[idx] ? 'pointer' : 'default',
-                            transition: 'all 0.15s ease',
-                            textAlign: 'left',
-                            width: '100%',
-                            position: 'relative',
-                            outline: 'none',
-                            marginBottom: '2px',
-                        }}
-                        onMouseEnter={(e) => {
-                            if (visitedPages[idx] && page !== idx) {
-                                e.target.style.background = 'rgba(0, 0, 0, 0.04)';
-                            }
-                        }}
-                        onMouseLeave={(e) => {
-                            if (visitedPages[idx] && page !== idx) {
-                                e.target.style.background = 'transparent';
-                            }
-                        }}
-                    >
-                        <div style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '10px',
-                            width: '100%',
-                        }}>
-                            <div style={{
-                                width: '16px',
-                                height: '16px',
-                                borderRadius: '50%',
-                                background: page === idx
-                                    ? '#007AFF'
-                                    : visitedPages[idx]
-                                        ? '#34C759'
-                                        : '#e5e7eb',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                fontSize: '10px',
-                                fontWeight: '600',
-                                color: page === idx ? '#ffffff' : visitedPages[idx] ? '#ffffff' : '#9ca3af',
-                                flexShrink: 0,
-                            }}>
-                                {visitedPages[idx] ? '✓' : idx + 1}
-                            </div>
-                            <span style={{
-                                flex: 1,
-                                lineHeight: '1.2',
-                            }}>
-                                {stage}
-                            </span>
-                        </div>
-                    </button>
-                ))}
-            </nav>
+                <div style={{ padding: '8px 18px 0 28px' }}>
+                    <h2 style={{
+                        fontSize: '16px',
+                        fontWeight: '600',
+                        color: COLORS.text,
+                        margin: '0 0 4px 0',
+                        letterSpacing: '-0.01em',
+                    }}>
+                        Workflow Progress
+                    </h2>
+                    <p style={{
+                        fontSize: '13px',
+                        color: COLORS.text,
+                        margin: 0,
+                        lineHeight: '1.3',
+                        marginBottom: '32px',
+                    }}>
+                        Complete each stage to generate your project artifacts
+                    </p>
+                    <nav style={{
+                        padding: 0,
+                        flex: 1,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '10px',
+                    }}>
+                        {STAGES.map((stage, idx) => {
+                            const isActive = page === idx;
+                            const isVisited = visitedPages[idx];
+                            const isLocked = !isVisited;
+                            // Pill background logic
+                            let pillBg = 'transparent';
+                            if (isActive) pillBg = COLORS.active;
+                            else if (hoveredIdx === idx && !isLocked) pillBg = COLORS.hover;
+                            // Text color logic
+                            let textColor = isLocked ? COLORS.faded : COLORS.text;
+                            let fontWeight = isActive ? 700 : 500;
+                            // Checkmark circle logic
+                            let circleBg = isActive ? COLORS.text : isVisited ? COLORS.sidebar : COLORS.muted;
+                            let circleColor = isActive ? COLORS.active : isVisited ? COLORS.text : COLORS.faded;
+                            let circleBorder = isActive ? `2px solid ${COLORS.active}` : 'none';
+                            let circleShadow = isActive ? '0 2px 8px 0 rgba(115, 182, 149, 0.18)' : 'none';
+                            let cursor = isLocked ? 'not-allowed' : 'pointer';
+                            let opacity = isLocked ? 0.7 : 1;
+                            return (
+                                <button
+                                    key={stage}
+                                    disabled={isLocked}
+                                    aria-disabled={isLocked}
+                                    onClick={() => isVisited && setPage(idx)}
+                                    style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        padding: '0',
+                                        border: 'none',
+                                        background: 'transparent',
+                                        width: '100%',
+                                        outline: 'none',
+                                        cursor,
+                                        opacity,
+                                    }}
+                                    onMouseEnter={() => setHoveredIdx(idx)}
+                                    onMouseLeave={() => setHoveredIdx(null)}
+                                >
+                                    <div style={{
+                                        background: pillBg,
+                                        borderRadius: '999px',
+                                        width: '100%',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        padding: '10px 18px',
+                                        transition: 'background 0.18s',
+                                    }}>
+                                        {/* Progress Indicator */}
+                                        <div style={{
+                                            background: circleBg,
+                                            color: circleColor,
+                                            width: '28px',
+                                            height: '28px',
+                                            borderRadius: '50%',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            fontSize: '16px',
+                                            fontWeight: 700,
+                                            marginRight: '14px',
+                                            border: circleBorder,
+                                            boxShadow: circleShadow,
+                                            flexShrink: 0,
+                                            transition: 'background 0.18s, color 0.18s',
+                                        }}>
+                                            {isActive ? (
+                                                <span style={{ fontSize: '18px' }}>✓</span>
+                                            ) : (
+                                                <img
+                                                    src={process.env.PUBLIC_URL + '/' + (
+                                                        stage === 'Project Requirements' ? 'pr.png' :
+                                                            stage === 'Epics and Features' ? 'EF.png' :
+                                                                stage === 'Database Design' ? 'db.png' :
+                                                                    stage === 'User Stories' ? 'US.png' :
+                                                                        stage === 'Technical Design Document' ? 'TDDfinal.png' :
+                                                                            stage === 'Screen Mockups' ? 'screens.png' :
+                                                                                stage === 'Project Summary' ? 'memo-pad.png' :
+                                                                                    'flowchart.png')
+                                                    }
+                                                    alt="Stage Icon"
+                                                    style={{ width: 18, height: 18, opacity: isLocked ? 0.5 : 1 }}
+                                                />
+                                            )}
+                                        </div>
+                                        <span style={{
+                                            flex: 1,
+                                            color: textColor,
+                                            fontWeight,
+                                            fontSize: '15px',
+                                            lineHeight: '1.2',
+                                            textAlign: 'left',
+                                            transition: 'color 0.18s',
+                                        }}>
+                                            {stage}
+                                        </span>
+                                    </div>
+                                </button>
+                            );
+                        })}
+                    </nav>
+                </div>
+                {/* Footer */}
+                <div style={{
+                    padding: '18px 0 10px 0',
+                    textAlign: 'center',
+                    fontSize: '12px',
+                    color: COLORS.text,
+                    background: COLORS.sidebar,
+                }}>
+                    © {new Date().getFullYear()} Country Financial
+                </div>
+            </div>
         </div>
     );
 };

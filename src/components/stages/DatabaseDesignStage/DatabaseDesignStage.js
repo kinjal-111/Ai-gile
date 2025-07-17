@@ -107,7 +107,7 @@ const DatabaseDesignStage = ({ workflowData, updateWorkflowData }) => {
     };
 
     return (
-        <div className="screen" style={{ width: '100%', overflowX: 'hidden' }}>
+        <div className="screen" style={{ width: '100%', overflowX: 'hidden', maxHeight: 'calc(100vh - 220px)', overflowY: 'auto' }}>
             <h2>Database Design</h2>
 
             <div style={{

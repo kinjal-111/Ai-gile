@@ -162,7 +162,7 @@ const EpicsFeaturesStage = ({ workflowData, updateWorkflowData }) => {
     };
 
     return (
-        <div className="screen screen--wide-table" style={{ position: 'relative' }}>
+        <div className="screen screen--wide-table" style={{ position: 'relative', maxHeight: 'calc(100vh - 220px)', overflowY: 'auto' }}>
             <div style={{
                 display: 'flex',
                 justifyContent: 'space-between',

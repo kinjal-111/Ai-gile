@@ -110,7 +110,7 @@ const UserStoriesStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
     };
 
     return (
-        <div className="screen" style={{ position: 'relative' }}>
+        <div className="screen" style={{ width: '100%', overflowX: 'hidden', display: 'flex', flexDirection: 'column', maxHeight: 'calc(100vh - 220px)', overflowY: 'auto' }}>
             <div style={{
                 display: 'flex',
                 justifyContent: 'space-between',
@@ -119,7 +119,7 @@ const UserStoriesStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
                 marginBottom: '16px',
                 paddingTop: '32px',
             }}>
-                <h2>User Stories</h2>
+                <h2 style={{ flex: '0 0 auto' }}>User Stories</h2>
                 <div style={{
                     display: 'flex',
                     gap: '8px',
@@ -191,4 +191,4 @@ const UserStoriesStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
     );
 };
 
-export default UserStoriesStage;
+export default UserStoriesStage; 

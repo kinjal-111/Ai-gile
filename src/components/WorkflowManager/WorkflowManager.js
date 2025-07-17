@@ -80,7 +80,7 @@ const WorkflowManager = ({ isDummy }) => {
                 return cleanedResponse;
             }
             // Fallback: try to extract main HTML block
-            const htmlBlockMatch = cleanedResponse.match(/<style[\s\S]*<\/div>\s*<\/div>\s*<\/div>/);
+            const htmlBlockMatch = cleanedResponse.match(/(\s*<!DOCTYPE html>[\s\S]*<\/html>)|(<html[\s\S]*<\/html>)|(<style[\s\S]*<\/style>)|(<div[\s\S]*<\/div>)/i);
             if (htmlBlockMatch) {
                 cleanedResponse = htmlBlockMatch[0];
             } else {

@@ -17,8 +17,8 @@ const FooterNavigation = ({
             justifyContent: 'center',
             alignItems: 'center',
             position: 'absolute',
-            left: 0,
-            bottom: '2vh',
+            left: '8vh',
+            bottom: '6vh',
             zIndex: 9999, // Increase z-index to ensure it stays on top
             pointerEvents: 'none', // allow content below to be clickable except for the buttons
         }}>
@@ -37,13 +37,16 @@ const FooterNavigation = ({
                 boxShadow: 'none',
             }}>
                 <div style={{
-                    display: 'flex',
-                    gap: '16px',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
+                    maxWidth: '700px',
+                    margin: '0 auto',
                     width: '100%',
+                    display: 'flex',
+                    gap: '32px',
+                    justifyContent: 'center',
+                    alignItems: 'center',
                     boxSizing: 'border-box',
                     flexWrap: 'nowrap',
+                    padding: '0',
                 }}>
                     {page > 0 ? (
                         <button
@@ -87,8 +90,8 @@ const FooterNavigation = ({
 
                     <span style={{
                         color: '#86868b',
-                        fontSize: '13px',
-                        fontWeight: '400',
+                        fontSize: '15px',
+                        fontWeight: '500',
                         letterSpacing: 0.2,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
@@ -105,20 +108,20 @@ const FooterNavigation = ({
                         onClick={onNext}
                         disabled={!canGoNext || isGenerating}
                         style={{
-                            background: canGoNext ? 'linear-gradient(135deg, #007AFF 0%, #0056CC 100%)' : 'rgba(142, 142, 147, 0.12)',
+                            background: canGoNext ? '#005C3E' : 'rgba(142, 142, 147, 0.12)',
                             color: canGoNext ? '#ffffff' : '#86868b',
                             border: 'none',
-                            borderRadius: '6px',
-                            padding: '12px 20px',
-                            fontSize: '15px',
-                            fontWeight: '600',
+                            borderRadius: '999px',
+                            padding: '18px 36px',
+                            fontSize: '18px',
+                            fontWeight: '700',
                             cursor: canGoNext ? 'pointer' : 'not-allowed',
-                            transition: 'all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-                            boxShadow: canGoNext ? '0 1px 3px rgba(0, 122, 255, 0.2)' : 'none',
+                            transition: 'all 0.18s cubic-bezier(.4,0,.2,1)',
+                            boxShadow: canGoNext ? '0 4px 16px rgba(0, 92, 62, 0.18)' : 'none',
                             outline: 'none',
                             display: 'flex',
                             alignItems: 'center',
-                            gap: '8px',
+                            gap: '12px',
                             opacity: isGenerating ? 0.7 : 1,
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
@@ -128,23 +131,25 @@ const FooterNavigation = ({
                         }}
                         onMouseEnter={(e) => {
                             if (canGoNext && !isGenerating) {
-                                e.target.style.transform = 'scale(1.02)';
-                                e.target.style.boxShadow = '0 4px 12px rgba(0, 122, 255, 0.4)';
+                                e.target.style.background = '#007A3E';
+                                e.target.style.transform = 'scale(1.04)';
+                                e.target.style.boxShadow = '0 8px 24px rgba(115, 182, 149, 0.25)';
                             }
                         }}
                         onMouseLeave={(e) => {
                             if (canGoNext && !isGenerating) {
+                                e.target.style.background = '#005C3E';
                                 e.target.style.transform = 'scale(1)';
-                                e.target.style.boxShadow = '0 2px 8px rgba(0, 122, 255, 0.3)';
+                                e.target.style.boxShadow = '0 4px 16px rgba(0, 92, 62, 0.18)';
                             }
                         }}
                     >
                         {isGenerating && (
                             <span className="loader" style={{
-                                width: 16,
-                                height: 16,
-                                border: '2px solid rgba(255, 255, 255, 0.3)',
-                                borderTop: '2px solid #ffffff',
+                                width: 20,
+                                height: 20,
+                                border: '2.5px solid rgba(255, 255, 255, 0.3)',
+                                borderTop: '2.5px solid #ffffff',
                                 borderRadius: '50%',
                                 display: 'inline-block',
                                 animation: 'spin 1s linear infinite'

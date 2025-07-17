@@ -117,8 +117,8 @@ const FinalReportStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
 
     return (
         <div style={{
-            height: 'calc(100vh - 100px)',
-            overflow: 'auto',
+            maxHeight: 'calc(100vh - 260px)',
+            overflowY: 'auto',
             padding: '24px',
             background: '#FFFFFF',
             width: '100%',
