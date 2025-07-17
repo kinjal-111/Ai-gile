@@ -1,14 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { generateUmlUrl } from '../../../helper';
 
-const DatabaseDesignStage = ({ workflowData, updateWorkflowData }) => {
-    const { plantUMLCode, umlUrl } = workflowData;
+const DatabaseDesignStage = ({ workflowData, updateWorkflowData, setIsLoading }) => {
+    const { plantUMLCode, umlUrl, plantUMLFile } = workflowData;
     const [zoomLevel, setZoomLevel] = useState(1);
     const [panPosition, setPanPosition] = useState({ x: 0, y: 0 });
     const [isDragging, setIsDragging] = useState(false);
     const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
     const [validationError, setValidationError] = useState('');
     const containerRef = useRef(null);
+    const fileInputRef = useRef();
 
     // Validate PlantUML code when it changes
     useEffect(() => {
@@ -106,9 +107,131 @@ const DatabaseDesignStage = ({ workflowData, updateWorkflowData }) => {
         setIsDragging(false);
     };
 
+    // Download PlantUML code as .txt
+    const handleDownloadTxt = () => {
+        const code = workflowData.plantUMLCode || '';
+        const blob = new Blob([code], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'plantuml.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    };
+
+    // Upload handler for .txt file
+    const handleUpload = async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        setIsLoading && setIsLoading(true);
+        try {
+            const text = await file.text();
+            updateWorkflowData({
+                plantUMLCode: text,
+                plantUMLFile: file
+            });
+        } catch (err) {
+            alert('Failed to read .txt file');
+        } finally {
+            setIsLoading && setIsLoading(false);
+        }
+    };
+
+    // Refresh handler
+    const handleRefresh = async () => {
+        if (!workflowData.plantUMLFile) return;
+        setIsLoading && setIsLoading(true);
+        try {
+            const text = await workflowData.plantUMLFile.text();
+            updateWorkflowData({
+                plantUMLCode: text
+            });
+        } catch (err) {
+            alert('Failed to refresh PlantUML code from file');
+        } finally {
+            setIsLoading && setIsLoading(false);
+        }
+    };
+
     return (
         <div className="screen" style={{ width: '100%', overflowX: 'hidden', maxHeight: 'calc(100vh - 220px)', overflowY: 'auto' }}>
-            <h2>Database Design</h2>
+            <div style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                width: '100%',
+                marginBottom: '16px',
+                paddingTop: '32px',
+            }}>
+                <h2 style={{ flex: '0 0 auto' }}>Database Design</h2>
+                <div style={{
+                    display: 'flex',
+                    gap: '8px',
+                    alignItems: 'center',
+                }}>
+                    <button
+                        style={{
+                            background: plantUMLCode ? 'rgb(0, 92, 62)' : '#9CA3AF',
+                            color: '#fff',
+                            border: 'none',
+                            borderRadius: '6px',
+                            padding: '8px 16px',
+                            fontWeight: '600',
+                            cursor: plantUMLCode ? 'pointer' : 'not-allowed',
+                            transition: 'background 0.2s',
+                        }}
+                        onClick={handleDownloadTxt}
+                        disabled={!plantUMLCode}
+                    >
+                        Download PlantUML
+                    </button>
+                    <input
+                        type="file"
+                        accept=".txt"
+                        style={{ display: 'none' }}
+                        ref={fileInputRef}
+                        onChange={handleUpload}
+                    />
+                    <button
+                        style={{
+                            background: '#f3f4f6',
+                            color: '#374151',
+                            border: '1px solid #e5e7eb',
+                            borderRadius: '6px',
+                            padding: '8px 16px',
+                            boxShadow: '0 1px 1px rgba(0,0,0,0.02)',
+                            cursor: 'pointer',
+                            marginBottom: 0,
+                            display: 'flex',
+                            alignItems: 'center',
+                            fontWeight: '600',
+                            transition: 'background 0.2s',
+                        }}
+                        onClick={() => fileInputRef.current && fileInputRef.current.click()}
+                    >
+                        Upload PlantUML
+                    </button>
+                    <button
+                        style={{
+                            background: !plantUMLFile ? '#9CA3AF' : '#3b82f6',
+                            color: 'white',
+                            border: 'none',
+                            borderRadius: '6px',
+                            padding: '8px 16px',
+                            boxShadow: '0 1px 1px rgba(0,0,0,0.04)',
+                            cursor: !plantUMLFile ? 'not-allowed' : 'pointer',
+                            transition: 'background 0.2s',
+                            fontWeight: '600'
+                        }}
+                        onClick={handleRefresh}
+                        disabled={!plantUMLFile}
+                    >
+                        Refresh
+                    </button>
+                </div>
+            </div>
 
             <div style={{
                 display: 'flex',
@@ -351,4 +474,4 @@ const DatabaseDesignStage = ({ workflowData, updateWorkflowData }) => {
     );
 };
 
-export default DatabaseDesignStage; 
+export default DatabaseDesignStage;

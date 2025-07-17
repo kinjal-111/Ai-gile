@@ -11,11 +11,8 @@ const DataToggle = ({ isDummy, setIsDummy }) => {
             top: '20px',
             right: '20px',
             zIndex: 1000,
-            background: 'white',
-            padding: '3px 10px',
+            padding: '8px 20px', // <-- updated padding
             borderRadius: '8px',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-            border: '1px solid #e0e0e0',
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
@@ -25,15 +22,17 @@ const DataToggle = ({ isDummy, setIsDummy }) => {
             <button
                 onClick={handleToggle}
                 style={{
-                    background: isDummy ? '#FF3008' : '#4CAF50',
+                    background: isDummy ? '#FF3008' : 'rgb(0, 92, 62)',
                     color: 'white',
                     border: 'none',
-                    padding: '4px 10px',
+                    padding: '8px 18px', // <-- updated padding
                     borderRadius: '4px',
                     cursor: 'pointer',
                     fontSize: '12px',
-                    fontWeight: '500',
-                    transition: 'background 0.2s'
+                    fontWeight: '600',
+                    boxShadow: isDummy ? '0 2px 8px rgba(255,48,8,0.15)' : '0 2px 8px rgba(0,92,62,0.15)',
+                    borderBottom: isDummy ? '2px solid #FF3008' : '2px solid rgb(0, 92, 62)',
+                    transition: 'background 0.2s, box-shadow 0.2s'
                 }}
             >
                 {isDummy ? 'Dummy Data' : 'OpenAI'}
@@ -42,4 +41,4 @@ const DataToggle = ({ isDummy, setIsDummy }) => {
     );
 };
 
-export default DataToggle; 
+export default DataToggle;

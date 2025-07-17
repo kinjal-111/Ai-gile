@@ -181,13 +181,14 @@ const EpicsFeaturesStage = ({ workflowData, updateWorkflowData }) => {
                         onClick={downloadExcelFile}
                         disabled={flattenedDataForExcel.length === 0}
                         style={{
-                            background: flattenedDataForExcel.length === 0 ? '#9CA3AF' : '#10b981',
+                            background: flattenedDataForExcel.length === 0 ? '#9CA3AF' : 'rgb(0, 92, 62)',
                             color: 'white',
                             border: 'none',
                             borderRadius: '6px',
                             padding: '8px 16px',
                             boxShadow: '0 1px 1px rgba(0,0,0,0.04)',
                             cursor: flattenedDataForExcel.length === 0 ? 'not-allowed' : 'pointer',
+                            fontWeight: '600',
                             transition: 'background 0.2s',
                         }}
                     >
@@ -203,6 +204,7 @@ const EpicsFeaturesStage = ({ workflowData, updateWorkflowData }) => {
                         cursor: 'pointer',
                         marginBottom: 0,
                         display: 'flex',
+                        fontWeight: '600',
                         alignItems: 'center',
                     }}>
                         <input
@@ -224,6 +226,7 @@ const EpicsFeaturesStage = ({ workflowData, updateWorkflowData }) => {
                             padding: '8px 16px',
                             boxShadow: '0 1px 1px rgba(0,0,0,0.04)',
                             cursor: !excelFile ? 'not-allowed' : 'pointer',
+                            fontWeight: '600',
                             transition: 'background 0.2s',
                         }}
                     >

@@ -127,7 +127,7 @@ const UserStoriesStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
                 }}>
                     <button
                         style={{
-                            background: htmlContent ? '#2D70FD' : '#9CA3AF',
+                            background: htmlContent ? 'rgb(0, 92, 62)' : '#9CA3AF',
                             color: '#fff',
                             border: 'none',
                             borderRadius: '6px',
@@ -139,7 +139,7 @@ const UserStoriesStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
                         onClick={handleDownloadDoc}
                         disabled={!htmlContent}
                     >
-                        Download User Stories (.doc)
+                        Download User Stories
                     </button>
                     <input
                         type="file"
@@ -165,7 +165,7 @@ const UserStoriesStage = ({ workflowData, updateWorkflowData, setIsLoading }) =>
                         }}
                         onClick={() => fileInputRef.current && fileInputRef.current.click()}
                     >
-                        Upload .docx
+                        Upload User Stories
                     </button>
                     <button
                         style={{
