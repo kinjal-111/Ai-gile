@@ -31,7 +31,8 @@ const TechnicalDesignStage = ({ workflowData, updateWorkflowData, setIsLoading }
             additionalHtmlContent.includes('<div') ||
             additionalHtmlContent.includes('<style') ||
             additionalHtmlContent.includes('<h1') ||
-            additionalHtmlContent.includes('<h2');
+            additionalHtmlContent.includes('<h2') || 
+            additionalHtmlContent.includes('<DOCTYPE');
 
         if (!hasValidHtml) {
             return (
