@@ -1,0 +1,24 @@
+.arrow {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+    color: #3b82f6;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+    transition: color 0.3s ease;
+}
+
+.arrow:hover {
+    color: #2563eb;
+}
+
+.arrow-left {
+    left: 310px;
+}
+
+.arrow-right {
+    right: 0px;
+}

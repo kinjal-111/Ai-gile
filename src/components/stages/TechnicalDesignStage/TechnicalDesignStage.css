@@ -1,0 +1,33 @@
+
+.screen {
+    width: 100%;
+    max-width: 100%;
+    background: transparent;
+    border-radius: 0;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    overflow: visible;
+    position: relative;
+    backdrop-filter: none;
+    flex: 1;
+}
+.html-content {
+    width: 100%;
+    max-height: calc(100vh - 2vh - 64px - 6vh - 120px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: transparent;
+    border-radius: 0;
+    margin: 22px;
+    padding: 20px;
+    color: #1d1d1f;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 200;
+    font-size: 16px;
+}

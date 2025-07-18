@@ -1,0 +1,9 @@
+.footer-navigation-container {
+    z-index: 9999 !important;
+    position: absolute !important;
+}
+
+footer {
+    z-index: 9999 !important;
+    position: relative;
+}

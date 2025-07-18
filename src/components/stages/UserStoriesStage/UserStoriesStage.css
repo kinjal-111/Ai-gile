@@ -1,0 +1,29 @@
+.screen {
+    width: 100%;
+    max-width: 100%;
+    background: transparent;
+    border-radius: 0;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    overflow: visible;
+    position: relative;
+    backdrop-filter: none;
+    flex: 1;
+}
+
+.html-content {
+    width: 100%;
+    max-height: calc(100vh - 2vh - 64px - 6vh - 120px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
