@@ -1,101 +1,191 @@
-# Hackathon
+# AI-gile: Intelligent Agile Planning Assistant
+---
+## Vision
+---
 
-Test Commit
+Transform software project inception by automating artifact generation while preserving human expertise, significantly reducing the time and effort traditionally required for project kickoff.
 
-## Getting started
+## Impact
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Time & Resource Optimization
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- Substantial reduction in BA hours for initial documentation
+- Significantly shortened project initiation phase
+- Markedly decreased back-and-forth communication cycles
+- Notably reduced requirements gathering time
+- Accelerated user story creation process
+- Streamlined technical design development
 
-## Add your files
+### Process Efficiency
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+- Fewer stakeholder review cycles needed
+- Reduced documentation refinement iterations
+- Minimized cross-team alignment meetings
+- Faster decision-making processes
+- Streamlined approval workflows
 
+## How It Works
+
+The workflow is divided into several automated and human-in-the-loop steps:
+
+### 1. PRD Analysis & Feature Generation
+
+**Input**: Raw PRD document  
+**Process**:
+- AI analyzes PRD structure and content
+- Identifies key business objectives
+- Extracts functional requirements
+- Generates structured epics and features  
+
+**Human Review**:
+- BA validates business alignment
+- Refines feature scope
+- Adjusts priorities
+- Ensures completeness
+
+### 2. Data Model Creation
+
+**Input**: Validated epics and features  
+**Process**:
+- Identifies entities from features
+- Establishes relationships
+- Generates PlantUML diagrams
+- Creates conceptual data model  
+
+**Human Review**:
+- Architect validates relationships
+- Optimizes data structure
+- Ensures scalability
+- Validates business rules
+
+### 3. User Story Generation
+
+**Input**: Validated data model and features  
+**Process**:
+- Creates user stories with acceptance criteria
+- Maps stories to epics
+- Generates test scenarios
+- Establishes traceability  
+
+**Human Review**:
+- BA refines acceptance criteria
+- Validates user value
+- Ensures implementability
+- Adjusts story points
+
+### 4. Technical Design
+
+**Input**: Validated user stories  
+**Process**:
+- Generates technical specifications
+- Creates API contracts
+- Defines component architecture
+- Produces security requirements
+  
+**Human Review**:
+- Architect validates design
+- Ensures best practices
+- Validates performance requirements
+- Reviews security compliance
+
+### 5. UI/UX Mockups
+
+**Input**: Technical design and user stories  
+**Process**:
+- Creates responsive HTML mockups
+- Generates component layouts
+- Implements basic interactions
+- Produces style guidelines  
+
+**Human Review**:
+- Designer validates usability
+- Ensures brand alignment
+- Reviews accessibility
+- Validates user flows
+
+---
+
+## Feedback & Continuous Improvement
+
+At each step, business analysts, product owners, and software architects can **edit any generated document** (epics, data models, user stories, technical designs, or mockups) and **re-upload** their improved versions into the system.
+
+- The system **compares the AI-generated output with the human-edited version**.
+- All differences (diffs) are **logged to a database**.
+- This feedback is used to **fine-tune the AI model**, so that over time, the need for manual edits is reduced and the AI's outputs become more aligned with organizational standards and expert expectations.
+
+This feedback loop ensures that the system continuously learns from real-world expert corrections, driving down manual effort and increasing automation quality with each project.
+
+---
+
+## Technical Architecture
+
+```text
+graph TD
+    A[PRD Upload] --> B[AI Processing]
+    B --> C[Artifact Generation]
+    C --> D[Human Review]
+    D --> E[Integration Layer]
+    E --> F[Enterprise Systems]
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/Kinjal.Parekh/hackathon.git
-git branch -M main
-git push -uf origin main
+
+---
+
+## Future Integration Potential
+
+```python
+integration_capabilities = {
+    "project_management": ["Jira", "Trello", "Azure DevOps"],
+    "documentation": ["Confluence", "SharePoint"],
+    "development": ["GitHub", "GitLab"],
+    "collaboration": ["Slack", "Teams"]
+}
 ```
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://gitlab.com/Kinjal.Parekh/hackathon/-/settings/integrations)
+## Inspiration
 
-## Collaborate with your team
+This project emerged from observing common challenges in modern software development:
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Current Pain Points
 
-## Test and Deploy
+- BAs spending excessive time on documentation rather than analysis
+- Architects repeatedly creating similar design patterns
+- Lengthy waiting periods for documentation updates
+- Teams frequently starting from scratch on similar projects
 
-Use the built-in continuous integration in GitLab.
+### Vision for Change
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+By combining AI capabilities with human expertise, we aim to:
 
-***
+- Transform project initiation efficiency
+- Maintain consistent documentation quality
+- Preserve and leverage organizational knowledge
+- Enhance team collaboration
+- Accelerate time-to-market
 
-# How to Start
+---
 
-To start the Vite development server and load .env variables, use:
+## Hackathon Implementation
 
-```
-npm run dev
-```
+- Core workflow demonstration
+- Key feature showcase
+- Integration examples
+- Impact visualization
 
-# Editing this README
+This prototype demonstrates how AI can augment human expertise in software project planning, offering a glimpse into more efficient, consistent, and high-quality project inception processes. Built with innovation and expertise by the SDLC Accelerator Team.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+_Note: This is a hackathon prototype demonstrating the potential for AI-assisted project inception._
 
-## Suggestions for a good README
+---
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Steps to run the project
 
-## Name
-Choose a self-explaining name for your project.
+- Clone the project in your local
+- Navigate to project's directory in your terminal
+- Add OpenAI api key in .env file (VITE_OPENAI_API_KEY)
+- `$ npm i`
+- `$ npm start`
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+---

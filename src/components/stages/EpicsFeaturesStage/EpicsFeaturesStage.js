@@ -192,7 +192,7 @@ const EpicsFeaturesStage = ({ workflowData, updateWorkflowData }) => {
                         onClick={downloadExcelFile}
                         disabled={flattenedDataForExcel.length === 0}
                         style={{
-                            background: flattenedDataForExcel.length === 0 ? '#9CA3AF' : '#10b981',
+                            background: flattenedDataForExcel.length === 0 ? 'rgb(0, 92, 62)' : '#10b981',
                             color: 'white',
                             border: 'none',
                             borderRadius: '6px',

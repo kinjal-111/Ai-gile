@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { generateUmlUrl, readExcelFile, readTextFile, readPdfFile } from '../../helper';
-import Loader from '../../Loader';
+import { loader } from '../../components/Loader';
 import { getAIResponse } from '../../services/aiService';
 import { getDummyResponse } from '../../services/dummyDataService';
 import AppleSidebar from '../AppleSidebar';
@@ -16,7 +16,6 @@ const WorkflowManager = ({ isDummy }) => {
     const [visitedPages, setVisitedPages] = useState([
         true, false, false, false, false, false, false, false
     ]);
-    const [isLoading, setIsLoading] = useState(false);
 
     // Shared state for all stages
     const [workflowData, setWorkflowData] = useState({
@@ -151,8 +150,17 @@ const WorkflowManager = ({ isDummy }) => {
 
     // Generation logic for each stage
     const handleGenerateAndContinue = async () => {
-        setIsLoading(true);
+        // Set loader time based on page
+        let rtime = 2000;
+        if (page === 0) rtime = 3000;
+        else if (page === 1) rtime = 5000;
+        else if (page === 2) rtime = 6000;
+        else if (page === 3) rtime = 6000;
+        else if (page === 4) rtime = 6000;
+
+        loader.show();
         try {
+            await new Promise(resolve => setTimeout(resolve, rtime));
             if (isDummy) {
                 // Always set all previous and next dummy data up to the NEXT stage (for all stages)
                 let newData = {};
@@ -276,7 +284,7 @@ const WorkflowManager = ({ isDummy }) => {
             console.error("Error generating artifact:", err);
             alert(`Error generating artifact: ${err.message}. Please try again.`);
         } finally {
-            setIsLoading(false);
+            loader.hide();
         }
     };
 
@@ -348,7 +356,6 @@ const WorkflowManager = ({ isDummy }) => {
 
     return (
         <>
-            {isLoading && <Loader />}
             <ProgressBar page={page} />
             <div style={{
                 display: 'flex',
@@ -373,8 +380,7 @@ const WorkflowManager = ({ isDummy }) => {
                         page={page}
                         workflowData={workflowData}
                         updateWorkflowData={updateWorkflowData}
-                        setIsLoading={setIsLoading}
-                        handleFileUpload={handleFileUpload} // <-- Add this line
+                        handleFileUpload={handleFileUpload}
                     />
                 </div>
             </div>
@@ -383,7 +389,7 @@ const WorkflowManager = ({ isDummy }) => {
                 totalPages={TOTAL_PAGES}
                 onPrev={handlePrev}
                 onNext={onNext}
-                isGenerating={isLoading}
+                isGenerating={false}
                 canGoNext={canGoNext}
                 nextLabel={nextLabel}
             />

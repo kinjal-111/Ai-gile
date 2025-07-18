@@ -101,27 +101,24 @@ const AppleSidebar = ({ page, setPage, visitedPages }) => {
                         {STAGES.map((stage, idx) => {
                             const isActive = page === idx;
                             const isVisited = visitedPages[idx];
-                            const isLocked = !isVisited;
                             // Pill background logic
                             let pillBg = 'transparent';
                             if (isActive) pillBg = COLORS.active;
-                            else if (hoveredIdx === idx && !isLocked) pillBg = COLORS.hover;
+                            else if (hoveredIdx === idx) pillBg = COLORS.hover;
                             // Text color logic
-                            let textColor = isLocked ? COLORS.faded : COLORS.text;
+                            let textColor = COLORS.text;
                             let fontWeight = 700;
-                            // Checkmark circle logic
-                            let circleBg = isActive ? COLORS.text : isVisited ? COLORS.sidebar : COLORS.muted;
-                            let circleColor = isActive ? COLORS.active : isVisited ? COLORS.text : COLORS.faded;
+                            // Circle background logic
+                            let circleBg = 'transparent';
+                            let circleColor = COLORS.text;
                             let circleBorder = isActive ? `2px solid  ${COLORS.active}` : 'none';
                             let circleShadow = isActive ? '0 2px 8px 0 rgba(115, 182, 149, 0.18)' : 'none';
-                            let cursor = isLocked ? 'not-allowed' : 'pointer';
-                            let opacity = isLocked ? 0.7 : 1;
+                            let cursor = 'pointer';
+                            let opacity = 1;
                             return (
                                 <button
                                     key={stage}
-                                    disabled={isLocked}
-                                    aria-disabled={isLocked}
-                                    onClick={() => isVisited && setPage(idx)}
+                                    onClick={() => setPage(idx)}
                                     style={{
                                         display: 'flex',
                                         alignItems: 'center',
@@ -163,24 +160,20 @@ const AppleSidebar = ({ page, setPage, visitedPages }) => {
                                             flexShrink: 0,
                                             transition: 'background 0.18s, color 0.18s',
                                         }}>
-                                            {isActive ? (
-                                                <span style={{ fontSize: '18px' }}>✓</span>
-                                            ) : (
-                                                <img
-                                                    src={process.env.PUBLIC_URL + '/' + (
-                                                        stage === 'Project Requirements' ? 'pr.png' :
-                                                            stage === 'Epics and Features' ? 'EF.png' :
-                                                                stage === 'Database Design' ? 'db.png' :
-                                                                    stage === 'User Stories' ? 'US.png' :
-                                                                        stage === 'Technical Design Document' ? 'TDDfinal.png' :
-                                                                            stage === 'Screen Mockups' ? 'screens.png' :
-                                                                                stage === 'Project Summary' ? 'memo-pad.png' :
-                                                                                    'flowchart.png')
-                                                    }
-                                                    alt="Stage Icon"
-                                                    style={{ width: 18, height: 18, opacity: isLocked ? 0.5 : 1 }}
-                                                />
-                                            )}
+                                            <img
+                                                src={process.env.PUBLIC_URL + '/' + (
+                                                    stage === 'Project Requirements' ? 'pr.png' :
+                                                    stage === 'Epics and Features' ? 'EF.png' :
+                                                    stage === 'Database Design' ? 'db.png' :
+                                                    stage === 'User Stories' ? 'US.png' :
+                                                    stage === 'Technical Design Document' ? 'TDDfinal.png' :
+                                                    stage === 'Screen Mockups' ? 'screens.png' :
+                                                    stage === 'Project Summary' ? 'memo-pad.png' :
+                                                    'flowchart.png')
+                                                }
+                                                alt="Stage Icon"
+                                                style={{ width: 18, height: 18, opacity: 1 }}
+                                            />
                                         </div>
                                         <span style={{
                                             flex: 1,
@@ -214,4 +207,4 @@ const AppleSidebar = ({ page, setPage, visitedPages }) => {
     );
 };
 
-export default AppleSidebar; 
+export default AppleSidebar;
