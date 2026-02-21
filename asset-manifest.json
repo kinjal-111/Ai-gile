@@ -1,0 +1,19 @@
+{
+  "files": {
+    "main.css": "/kinjal-111.github.io/ai-gile/static/css/main.09e85598.css",
+    "main.js": "/kinjal-111.github.io/ai-gile/static/js/main.b6a9aa00.js",
+    "static/js/355.541aa8b7.chunk.js": "/kinjal-111.github.io/ai-gile/static/js/355.541aa8b7.chunk.js",
+    "static/js/292.6dca5139.chunk.js": "/kinjal-111.github.io/ai-gile/static/js/292.6dca5139.chunk.js",
+    "static/media/bootstrap-icons.woff?": "/kinjal-111.github.io/ai-gile/static/media/bootstrap-icons.39795c0b4513de014cf8.woff",
+    "static/media/bootstrap-icons.woff2?": "/kinjal-111.github.io/ai-gile/static/media/bootstrap-icons.b7bcc075b395c14ce8c2.woff2",
+    "index.html": "/kinjal-111.github.io/ai-gile/index.html",
+    "main.09e85598.css.map": "/kinjal-111.github.io/ai-gile/static/css/main.09e85598.css.map",
+    "main.b6a9aa00.js.map": "/kinjal-111.github.io/ai-gile/static/js/main.b6a9aa00.js.map",
+    "355.541aa8b7.chunk.js.map": "/kinjal-111.github.io/ai-gile/static/js/355.541aa8b7.chunk.js.map",
+    "292.6dca5139.chunk.js.map": "/kinjal-111.github.io/ai-gile/static/js/292.6dca5139.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.09e85598.css",
+    "static/js/main.b6a9aa00.js"
+  ]
+}
